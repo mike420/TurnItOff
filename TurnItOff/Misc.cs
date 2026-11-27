@@ -49,6 +49,10 @@ internal static class Misc
 	private static bool s_clutterDirty = true;
 	private static int s_clutterCount = -1;
 
+	// The clutter system last synced. Each world load makes a new one with fresh entries, which need syncing even when
+	// they number the same as the last world's
+	private static ClutterSystem s_clutterSystem;
+
 	// The game's own on/off for each clutter entry, so entries it turned off stay off whatever the settings say
 	private static readonly Dictionary<ClutterSystem.Clutter, bool> s_vanillaEnabled = new Dictionary<ClutterSystem.Clutter, bool>();
 
@@ -63,11 +67,12 @@ internal static class Misc
 	// system starts, so this runs again whenever the number of entries changes
 	internal static void SyncClutter(ClutterSystem system)
 	{
-		if (system == null || system.m_clutter == null || (!s_clutterDirty && system.m_clutter.Count == s_clutterCount))
+		if (system == null || system.m_clutter == null || (!s_clutterDirty && system == s_clutterSystem && system.m_clutter.Count == s_clutterCount))
 		{
 			return;
 		}
 		s_clutterDirty = false;
+		s_clutterSystem = system;
 		s_clutterCount = system.m_clutter.Count;
 
 		foreach (ClutterSystem.Clutter entry in system.m_clutter)

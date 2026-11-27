@@ -17,6 +17,9 @@ internal class SpawnedEffects : MonoBehaviour
 	private ConfigEntry<bool> m_setting;
 	private ParticleSystem[] m_systems;
 
+	// Set while this copy's particles are stopped by its setting, so only what was stopped here is played again
+	private bool m_stopped;
+
 	// Adds the component to the effect prefabs once the game has registered them
 	internal static void AddToPrefabs(ZNetScene scene)
 	{
@@ -77,23 +80,25 @@ internal class SpawnedEffects : MonoBehaviour
 		{
 			m_systems = GetComponentsInChildren<ParticleSystem>(includeInactive: true);
 		}
-		bool shown = m_setting.Value;
+		bool stop = !m_setting.Value;
+		if (stop == m_stopped)
+		{
+			return;
+		}
+		m_stopped = stop;
 		foreach (ParticleSystem system in m_systems)
 		{
 			if (system == null)
 			{
 				continue;
 			}
-			if (shown)
-			{
-				if (!system.isPlaying)
-				{
-					system.Play(withChildren: false);
-				}
-			}
-			else if (system.isPlaying || system.particleCount > 0)
+			if (stop)
 			{
 				system.Stop(withChildren: false, ParticleSystemStopBehavior.StopEmittingAndClear);
+			}
+			else
+			{
+				system.Play(withChildren: false);
 			}
 		}
 	}
