@@ -176,6 +176,17 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 
 <br>
 
+## ⚠️ Incompatible:
+
+These mods change the same smoke, dust and weather effects in their own way, so Turn It Off will not load alongside them. Use the settings here instead.
+
+  * <a href="https://thunderstore.io/c/valheim/p/TastyChickenLegs/NoSmokeSimplified/">NoSmokeSimplified</a>
+  * <a href="https://valheim.hexium.gg/mods/DigiTeam/Smoke_Reducer">Smoke Reducer</a>
+  * <a href="https://valheim.hexium.gg/mods/DigiTeam/World_and_Performance">World and Performance</a> (it includes Smoke Reducer)
+  * <a href="https://valheim.hexium.gg/mods/RandomSteve/BreatheEasy">BreatheEasy</a>
+
+<br>
+
 ## 💻 Installation:
 
 ### Automatic Install

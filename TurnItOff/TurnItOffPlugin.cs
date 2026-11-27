@@ -10,6 +10,12 @@ namespace TurnItOff;
 
 [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 [BepInDependency("com.jotunn.jotunn", BepInDependency.DependencyFlags.HardDependency)]
+// These mods change or remove the same smoke, dust and weather effects in their own way, so the settings here would not work
+// alongside them. NoSmokeSimplified also turns smoke spawners off, which changes fires and smelters
+[BepInIncompatibility("TastyChickenLegs.NoSmokeSimplified")]
+[BepInIncompatibility("digi.valheim.smokereducer")]
+[BepInIncompatibility("digi.valheim.world")]
+[BepInIncompatibility("RandomSteve.BreatheEasy")]
 [NetworkCompatibility(CompatibilityLevel.NotEnforced, VersionStrictness.None)]
 public class TurnItOffPlugin : BaseUnityPlugin
 {
