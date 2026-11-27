@@ -92,13 +92,13 @@ internal static class MainConfig
 		)
 	};
 
-	/// <summary>A setting for one kind of ground clutter, and the names of the game prefabs it places.</summary>
-	private class ClutterItem
+	/// <summary>A setting for one kind of ground clutter or one piece's smoke, and the names of the game prefabs it covers.</summary>
+	private class PrefabItem
 	{
 		public string Key, Description;
 		public string[] Prefabs;
 
-		public ClutterItem(string key, string description, params string[] prefabs)
+		public PrefabItem(string key, string description, params string[] prefabs)
 		{
 			Key = key;
 			Description = description;
@@ -107,32 +107,54 @@ internal static class MainConfig
 	}
 
 	// The game's ground clutter
-	private static readonly ClutterItem[] ClutterItems =
+	private static readonly PrefabItem[] ClutterItems =
 	{
-		new ClutterItem("Meadows Grass", "Tall grass. Meadows.", "instanced_meadows_grass"),
-		new ClutterItem("Meadows Grass (Short)", "Short grass. Meadows.", "instanced_meadows_grass_short"),
-		new ClutterItem("Black Forest Ground Cover", "Green ground cover. Black Forest.", "instanced_forest_groundcover"),
-		new ClutterItem("Black Forest Ground Cover (Brown)", "Brown ground cover. Black Forest.", "instanced_forest_groundcover_brown"),
-		new ClutterItem("Swamp Grass", "Grass. Swamp.", "instanced_swamp_grass"),
-		new ClutterItem("Plains Grass", "Heath grass. Plains.", "instanced_heathgrass"),
-		new ClutterItem("Mistlands Grass", "Short grass. Mistlands.", "instanced_mistlands_grass_short"),
-		new ClutterItem("Ashlands Grass", "Tall grass. Ashlands.", "instanced_ashlands_grass_long"),
-		new ClutterItem("Ashlands Grass (Short)", "Short grass. Ashlands.", "instanced_ashlands_grass_short"),
-		new ClutterItem("Deep North Ground Cover", "Snowy ground cover. Deep North.", "instanced_forest_groundcover_snow"),
-		new ClutterItem("Plains Flowers", "Heath flowers. Plains.", "instanced_heathflowers"),
-		new ClutterItem("Meadows Shrubs", "Small shrubs. Meadows.", "instanced_shrub"),
-		new ClutterItem("Ferns", "Ferns. Meadows, Black Forest.", "instanced_ormbunke"),
-		new ClutterItem("Swamp Ferns", "Yellow ferns. Swamp.", "instanced_swamp_ormbunke"),
-		new ClutterItem("Reeds", "Reeds by the water. Meadows, Black Forest, Swamp, Mountain, Plains, Ocean.", "instanced_vass"),
-		new ClutterItem("Water Lilies", "Water lilies. Meadows, Black Forest.", "instanced_waterlilies"),
-		new ClutterItem("Pebbles", "Small rocks on the ground. All biomes.", "instanced_small_rock1"),
-		new ClutterItem("Mistlands Rock Plants", "Plants growing on the rocks. Mistlands.", "instanced_mistlands_rockplant")
+		new PrefabItem("Meadows Grass", "Tall grass. Meadows.", "instanced_meadows_grass"),
+		new PrefabItem("Meadows Grass (Short)", "Short grass. Meadows.", "instanced_meadows_grass_short"),
+		new PrefabItem("Black Forest Ground Cover", "Green ground cover. Black Forest.", "instanced_forest_groundcover"),
+		new PrefabItem("Black Forest Ground Cover (Brown)", "Brown ground cover. Black Forest.", "instanced_forest_groundcover_brown"),
+		new PrefabItem("Swamp Grass", "Grass. Swamp.", "instanced_swamp_grass"),
+		new PrefabItem("Plains Grass", "Heath grass. Plains.", "instanced_heathgrass"),
+		new PrefabItem("Mistlands Grass", "Short grass. Mistlands.", "instanced_mistlands_grass_short"),
+		new PrefabItem("Ashlands Grass", "Tall grass. Ashlands.", "instanced_ashlands_grass_long"),
+		new PrefabItem("Ashlands Grass (Short)", "Short grass. Ashlands.", "instanced_ashlands_grass_short"),
+		new PrefabItem("Deep North Ground Cover", "Snowy ground cover. Deep North.", "instanced_forest_groundcover_snow"),
+		new PrefabItem("Plains Flowers", "Heath flowers. Plains.", "instanced_heathflowers"),
+		new PrefabItem("Meadows Shrubs", "Small shrubs. Meadows.", "instanced_shrub"),
+		new PrefabItem("Ferns", "Ferns. Meadows, Black Forest.", "instanced_ormbunke"),
+		new PrefabItem("Swamp Ferns", "Yellow ferns. Swamp.", "instanced_swamp_ormbunke"),
+		new PrefabItem("Reeds", "Reeds by the water. Meadows, Black Forest, Swamp, Mountain, Plains, Ocean.", "instanced_vass"),
+		new PrefabItem("Water Lilies", "Water lilies. Meadows, Black Forest.", "instanced_waterlilies"),
+		new PrefabItem("Pebbles", "Small rocks on the ground. All biomes.", "instanced_small_rock1"),
+		new PrefabItem("Mistlands Rock Plants", "Plants growing on the rocks. Mistlands.", "instanced_mistlands_rockplant")
+	};
+
+	// The pieces that make smoke (every buildable piece with a SmokeSpawner), by the piece prefabs that share a setting
+	private static readonly PrefabItem[] SmokeItems =
+	{
+		new PrefabItem("Campfire", "Smoke from the campfire.", "fire_pit"),
+		new PrefabItem("Bonfire", "Smoke from the bonfire.", "bonfire"),
+		new PrefabItem("Hearth", "Smoke from the hearth.", "hearth"),
+		new PrefabItem("Standing Brazier", "Smoke from the standing braziers.", "piece_brazierfloor01", "piece_brazierfloor02"),
+		new PrefabItem("Hanging Brazier", "Smoke from the hanging brazier.", "piece_brazierceiling01"),
+		new PrefabItem("Smelter", "Smoke from the smelter.", "smelter"),
+		new PrefabItem("Oven", "Smoke from the stone oven.", "piece_oven"),
+		new PrefabItem("Iron Fire Pit", "Smoke from the iron fire pit.", "fire_pit_iron"),
+		new PrefabItem("Hot Tub", "Smoke from the hot tub's fire.", "piece_bathtub"),
+		new PrefabItem("Forge", "Smoke from the forge.", "forge"),
+		new PrefabItem("Black Forge", "Smoke from the black forge.", "blackforge"),
+		new PrefabItem("Charcoal Kiln", "Smoke from the charcoal kiln.", "charcoal_kiln"),
+		new PrefabItem("Blast Furnace", "Smoke from the blast furnace.", "blastfurnace"),
+		new PrefabItem("Frigid Kiln", "Smoke from the frigid kiln.", "piece_FrostKiln")
 	};
 
 	public static ConfigEntry<bool> modEnabled;
 
 	// Clouds: the game's cloud layers and spawned cloud effects, which are not weather particles
 	public static ConfigEntry<bool> clouds, distantClouds, horizonClouds, edgeClouds, oceanClouds;
+
+	// Smoke settings, by piece prefab name
+	public static readonly Dictionary<string, ConfigEntry<bool>> smoke = new Dictionary<string, ConfigEntry<bool>>();
 
 	// Ground clutter settings, by prefab name
 	public static readonly Dictionary<string, ConfigEntry<bool>> clutter = new Dictionary<string, ConfigEntry<bool>>();
@@ -156,6 +178,15 @@ internal static class MainConfig
 			}
 		}
 
+		foreach (PrefabItem item in SmokeItems)
+		{
+			ConfigEntry<bool> entry = config.BindConfigInOrder("Smoke", item.Key, defaultValue: true, item.Description + " On: smokes as normal. Off: no smoke. A blocked chimney still stops the piece as normal.", synced: false, sectionOrder: true, settingOrder: true);
+			foreach (string prefab in item.Prefabs)
+			{
+				smoke[prefab] = entry;
+			}
+		}
+
 		const string CloudsSection = "Clouds";
 		const string OnOff = " On: shows as normal. Off: hidden while it is off.";
 		clouds = config.BindConfigInOrder(CloudsSection, "Main Clouds", defaultValue: true, "The layer of clouds overhead, which darkens in rain and storms." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
@@ -164,7 +195,7 @@ internal static class MainConfig
 		edgeClouds = config.BindConfigInOrder(CloudsSection, "Edge Clouds", defaultValue: true, "Low clouds the game places out at sea toward the edge of the world." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
 		oceanClouds = config.BindConfigInOrder(CloudsSection, "Ocean Clouds", defaultValue: true, "Low clouds the game places drifting over the ocean." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
 
-		foreach (ClutterItem item in ClutterItems)
+		foreach (PrefabItem item in ClutterItems)
 		{
 			ConfigEntry<bool> entry = config.BindConfigInOrder("Ground Clutter", item.Key, defaultValue: true, item.Description + " On: grows as normal. Off: none grows while it is off.", synced: false, sectionOrder: true, settingOrder: true);
 			foreach (string prefab in item.Prefabs)

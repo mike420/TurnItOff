@@ -54,10 +54,12 @@
     <Compile Include="Particles.cs" />
     <Compile Include="Misc.cs" />
     <Compile Include="SpawnedEffects.cs" />
+    <Compile Include="Smoke.cs" />
     <Compile Include="Patches\ClutterSystem_Patches.cs" />
     <Compile Include="Patches\Clouds_Patches.cs" />
     <Compile Include="Patches\EnvMan_Patches.cs" />
     <Compile Include="Patches\ParticleMist_Patches.cs" />
+    <Compile Include="Patches\SmokeSpawner_Patches.cs" />
     <Compile Include="Patches\ZNetScene_Patches.cs" />
     <Compile Include="Patches\PersistentEventSystemDirectionHelper_Patches.cs" />
   </ItemGroup>

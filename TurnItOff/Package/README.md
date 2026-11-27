@@ -3,7 +3,7 @@
 
 # 🎚️ Turn It Off
 
-Turn the game's weather particles, clouds and ground clutter on or off one by one: snow, rain, fog, mist, ash, dust, every cloud layer, grass, flowers, ferns and more.
+Turn the game's weather particles, clouds, ground clutter and smoke on or off one by one: snow, rain, fog, mist, ash, dust, every cloud layer, grass, flowers, ferns, chimney smoke and more.
 
 Based on ParticleConfig by PatricNox, rebuilt on Jötunn for the current version of Valheim.
 
@@ -25,6 +25,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
   * A setting for each of the game's weather particle effects, including the Mistlands, the Ashlands and the Deep North.
   * A setting for each kind of cloud: the layer overhead, the wall of distant clouds, the puffs on the horizon, and the low clouds over the ocean and toward the edge of the world.
   * A setting for each kind of ground clutter: grass in every biome, flowers, ferns, shrubs, reeds, water lilies, pebbles and more.
+  * A setting for the smoke from each piece that smokes: fires, braziers, the hot tub, the oven, forges, kilns, the smelter and the blast furnace.
   * Everything is on by default. Effects you turn off are not drawn at all, so there is no extra cost to performance.
   * Changes show straight away in game, with no restart.
 
@@ -34,7 +35,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 
   * **Enable Plugin** turns the mod on or off. This is a local setting and needs a game restart.
   * Every other setting turns one effect on or off, and all are on by default. Change them in game (with Configuration Manager or the mod settings menu) or in the config file `MagicMike.TurnItOff.cfg`.
-  * Weather particles, clouds and swamp mist that you turn off stop and clear straight away. Ground clutter that you turn off is cleared and stops growing back.
+  * Weather particles, clouds and swamp mist that you turn off stop and clear straight away. Ground clutter that you turn off is cleared and stops growing back. Smoke that you turn off stops coming out, and a blocked chimney still stops the piece as normal.
 
 ### Fog and Clouds
 
@@ -107,6 +108,25 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 | **Wind Specks** | Small specks blowing in the wind. |
 | **Wind Lines** | Lines showing the wind. |
 | **Green Sky** | The green glow in the sky in the Fader fight. |
+
+### Smoke
+
+| Setting | What it turns off |
+|---|---|
+| **Campfire** | Smoke from the campfire. |
+| **Bonfire** | Smoke from the bonfire. |
+| **Hearth** | Smoke from the hearth. |
+| **Standing Brazier** | Smoke from the standing braziers. |
+| **Hanging Brazier** | Smoke from the hanging brazier. |
+| **Smelter** | Smoke from the smelter. |
+| **Oven** | Smoke from the stone oven. |
+| **Iron Fire Pit** | Smoke from the iron fire pit. |
+| **Hot Tub** | Smoke from the hot tub's fire. |
+| **Forge** | Smoke from the forge. |
+| **Black Forge** | Smoke from the black forge. |
+| **Charcoal Kiln** | Smoke from the charcoal kiln. |
+| **Blast Furnace** | Smoke from the blast furnace. |
+| **Frigid Kiln** | Smoke from the frigid kiln. |
 
 ### Clouds
 
