@@ -42,32 +42,27 @@ internal static class MainConfig
 		new Section("Fog and Clouds",
 			new Particle("Fog Clouds", "Fog clouds around you. Meadows, Black Forest, Plains, Ocean, Ashlands. Also Jotun invasions, and the Eikthyr, Elder, Yagluth and Fader fights.", "FogClouds"),
 			new Particle("Cloud Puffs", "Cloud puffs in fog and mist. Meadows, Black Forest, Plains, Ocean, Ashlands. Also Jotun invasions, and the Eikthyr, Elder, Yagluth and Fader fights.", "cloud"),
-			new Particle("Cloud Puffs (2)", "A second layer of cloud puffs in mist. Meadows, Black Forest, Plains, Ocean, Ashlands. Also the Fader fight.", "cloud (1)"),
-			new Particle("Darklands Fog", "Fog in the Darklands.", "Fog"),
+			new Particle("Cloud Puffs (2)", "A second layer of cloud puffs in misty weather. Meadows, Black Forest, Plains, Ocean.", "cloud (1)"),
 			new Particle("Low Fog", "Low fog over the ground while it snows. Mountain, Deep North. Also Jotun invasions.", "vfx_ground_fog"),
-			new Particle("Ground Fog", "Fog rolling over the ground. Meadows, Black Forest, Swamp, Mountain, Plains, Ocean, Mistlands, Ashlands, Deep North. Also the Darklands, Jotun invasions, and the Eikthyr, Elder, Bonemass and Yagluth fights.", "fog_ball")
+			new Particle("Ground Fog", "Fog rolling over the ground in snow, and in rain in the Mistlands and mist in the Ashlands. Mountain, Deep North, Mistlands, Ashlands. Also Jotun invasions.", "fog_ball")
 		),
 		new Section("Snow",
 			new Particle("Falling Snow", "Falling snow. Mountain, Deep North. Also the Darklands, Morkhalla, Jotun invasions, and the snow showing the way to a world event. The snow in snow storms is the Snow Storm setting.", "snow"),
-			new Particle("Blowing Snow", "Blowing snow in the Moder fight, and in Hildir's cave.", "snow (1)"),
+			new Particle("Blowing Snow", "Blowing snow in the Moder fight.", "snow (1)"),
 			new Particle("Distant Snow", "Snow in the distance in the Moder fight.", "distant snow"),
-			new Particle("Snow Storm", "The snow in snow storms. Mountain, Deep North. Other snow is the Falling Snow setting.", "Snow"),
-			new Particle("Moving Snow", "Snow blowing past. Mountain, Deep North. Also Jotun invasions, and the snow blowing toward a world event.", "snow_moving")
+			new Particle("Snow Storm", "The snow in snow storms. Mountain, Deep North. Other snow is the Falling Snow setting.", "Snow")
 		),
 		new Section("Rain",
 			new Particle("Rain Splashes", "Makes the rain splashes on the ground; turning off this or Rain Splashes (2) stops them. Meadows, Black Forest, Swamp, Plains, Ocean, Mistlands. Also the Bonemass fight.", "splash spawner"),
 			new Particle("Rain Splashes (2)", "Rain splashes on the ground. Meadows, Black Forest, Swamp, Plains, Ocean, Mistlands. Also the Bonemass fight.", "splash"),
 			new Particle("Heavy Rain", "Heavy rain. Meadows, Black Forest, Ocean, Mistlands. Also the Bonemass fight.", "RainTest"),
 			new Particle("Light Rain", "Light rain. Meadows, Swamp, Plains, Ocean.", "Rain"),
-			new Particle("Distant Rain", "Rain in the distance in heavy rain. Meadows, Black Forest, Ocean, Mistlands. Also the Bonemass fight.", "distant_rain")
+			new Particle("Distant Rain", "Rain in the distance in heavy rain and thunderstorms. Meadows, Black Forest, Ocean.", "distant_rain")
 		),
 		new Section("Mist",
 			new Particle("Mistlands Mist", "The mist all around you. Mistlands.", "Mistlands_Globalmist"),
 			new Particle("Mist", "Mist. Ashlands, and snow storms in the Mountain and the Deep North. Also mountain caves, Hildir's cave and crypts, and the Fader fight.", "mist"),
-			new Particle("Mist (2)", "A second layer of mist. Ashlands. Also the Fader fight.", "mist (1)"),
 			new Particle("Wet Mist", "Fast moving mist in rain and thunderstorms. Meadows, Black Forest, Ocean. Also the Eikthyr and Yagluth fights.", "fastmoving_wetmist"),
-			new Particle("Thick Mist", "Thick mist. Mistlands. Also Jotun invasions.", "ThickMist"),
-			new Particle("Drifting Mist", "Drifting mist. Mistlands. Also Jotun invasions.", "wonkymist"),
 			new Particle("Swamp Mist", "Patches of mist drifting low over the ground. Swamp.", "vfx_swamp_mist")
 		),
 		new Section("Dust",
@@ -86,13 +81,14 @@ internal static class MainConfig
 		new Section("Other",
 			new Particle("Infected Mine", "The particles in the Mistlands' infected mines.", "InfectedMine"),
 			new Particle("Glowing Balls", "Glowing balls in the Yagluth fight.", "balls"),
-			new Particle("Ashland Embers", "Embers. Ashlands. Also mountain caves, Hildir's cave and crypts, and the Yagluth and Fader fights.", "zinder"),
+			new Particle("Ashland Embers", "Embers. Ashlands. Also the Yagluth and Fader fights.", "zinder"),
 			new Particle("Whirlwind", "The whirlwind in the Moder fight.", "Whirl"),
 			new Particle("Blowing Smoke", "Blowing smoke in storms. Mountain, Deep North, Ashlands.", "smoke"),
 			new Particle("Heat Shimmer", "Heat shimmer. Ashlands. Also the Fader fight.", "vfx_Ashlands_HeatDistortion"),
 			new Particle("Sparkles", "Sparkles in the Deep North boss room.", "sparkle01", "sparkle02", "sparkle03", "sparkle04"),
 			new Particle("Wind Specks", "Small specks blowing in the wind.", "particles_pixel"),
-			new Particle("Wind Lines", "Lines showing the wind.", "particles_windlines")
+			new Particle("Wind Lines", "Lines showing the wind.", "particles_windlines"),
+			new Particle("Green Sky", "The green glow in the sky in the Fader fight.", "GreenSky")
 		)
 	};
 
@@ -136,7 +132,7 @@ internal static class MainConfig
 	public static ConfigEntry<bool> modEnabled;
 
 	// Clouds: the game's cloud layers and spawned cloud effects, which are not weather particles
-	public static ConfigEntry<bool> clouds, highClouds, rainClouds, distantClouds, edgeClouds, oceanClouds;
+	public static ConfigEntry<bool> clouds, distantClouds, horizonClouds, edgeClouds, oceanClouds;
 
 	// Ground clutter settings, by prefab name
 	public static readonly Dictionary<string, ConfigEntry<bool>> clutter = new Dictionary<string, ConfigEntry<bool>>();
@@ -162,10 +158,9 @@ internal static class MainConfig
 
 		const string CloudsSection = "Clouds";
 		const string OnOff = " On: shows as normal. Off: hidden while it is off.";
-		clouds = config.BindConfigInOrder(CloudsSection, "Main Clouds", defaultValue: true, "The main layer of clouds overhead, which darkens in rain and storms." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
-		highClouds = config.BindConfigInOrder(CloudsSection, "High Clouds", defaultValue: true, "The higher layer of clouds above the main one, top and underside." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
-		rainClouds = config.BindConfigInOrder(CloudsSection, "Rain Clouds", defaultValue: true, "The layer of rain clouds, top and underside." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
+		clouds = config.BindConfigInOrder(CloudsSection, "Main Clouds", defaultValue: true, "The layer of clouds overhead, which darkens in rain and storms." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
 		distantClouds = config.BindConfigInOrder(CloudsSection, "Distant Clouds", defaultValue: true, "The wall of clouds around the horizon." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
+		horizonClouds = config.BindConfigInOrder(CloudsSection, "Horizon Clouds", defaultValue: true, "Puffs of cloud the game keeps placing in the distance, over mountains, land and sea." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
 		edgeClouds = config.BindConfigInOrder(CloudsSection, "Edge Clouds", defaultValue: true, "Low clouds the game places out at sea toward the edge of the world." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
 		oceanClouds = config.BindConfigInOrder(CloudsSection, "Ocean Clouds", defaultValue: true, "Low clouds the game places drifting over the ocean." + OnOff, synced: false, sectionOrder: true, settingOrder: true);
 

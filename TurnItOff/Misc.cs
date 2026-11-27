@@ -7,28 +7,30 @@ namespace TurnItOff;
 // The Clouds and Ground Clutter settings: the game's cloud layers and ground clutter, which are not particle systems
 internal static class Misc
 {
-	// The cloud renderers under the environment object (Clouds/offset/... and CloudCylinder/cylinder), by object name
-	private static ConfigEntry<bool> CloudSetting(Renderer renderer)
+	// The cloud layers under the environment object that are drawn: the main layer is EnvMan.m_clouds
+	// (Clouds/offset/cloud_plane_upper_downside), and the distant clouds are CloudCylinder/cylinder. The other planes
+	// under Clouds/offset are inactive in the game and never drawn
+	internal static ConfigEntry<bool> CloudSetting(Renderer renderer)
 	{
-		switch (renderer.name)
+		if (renderer == null)
 		{
-			case "cloud_plane":
-				return MainConfig.clouds;
-			case "cloud_plane_upper":
-			case "cloud_plane_upper_downside":
-				return MainConfig.highClouds;
-			case "cloud_plane_rain":
-			case "cloud_plane_rain_downside":
-				return MainConfig.rainClouds;
-			case "cylinder":
-				return renderer.transform.parent != null && renderer.transform.parent.name == "CloudCylinder" ? MainConfig.distantClouds : null;
-			default:
-				return null;
+			return null;
 		}
+		EnvMan envMan = EnvMan.instance;
+		if (envMan != null && renderer == envMan.m_clouds)
+		{
+			return MainConfig.clouds;
+		}
+		if (renderer.name == "cylinder" && renderer.transform.parent != null && renderer.transform.parent.name == "CloudCylinder")
+		{
+			return MainConfig.distantClouds;
+		}
+		return null;
 	}
 
-	// Shows or hides the cloud layers to match their settings. The game never switches these renderers itself,
-	// it only changes their materials, so hiding them stays hidden
+	// Shows or hides the cloud layers to match their settings. Both have a RenderGroupSubscriber, which switches them
+	// off indoors and on again outdoors; that switch is patched to keep them off, and turning one back on here leaves
+	// it off while its render group is not showing
 	internal static void ApplyClouds(EnvMan envMan)
 	{
 		if (envMan == null)
@@ -38,11 +40,22 @@ internal static class Misc
 		foreach (Renderer renderer in envMan.GetComponentsInChildren<Renderer>(includeInactive: true))
 		{
 			ConfigEntry<bool> setting = CloudSetting(renderer);
-			if (setting != null && renderer.enabled != setting.Value)
+			if (setting == null)
 			{
-				renderer.enabled = setting.Value;
+				continue;
+			}
+			bool shown = setting.Value && IsGroupShowing(renderer);
+			if (renderer.enabled != shown)
+			{
+				renderer.enabled = shown;
 			}
 		}
+	}
+
+	private static bool IsGroupShowing(Renderer renderer)
+	{
+		RenderGroupSubscriber subscriber = renderer.GetComponent<RenderGroupSubscriber>();
+		return subscriber == null || RenderGroupSystem.IsGroupActive(subscriber.Group);
 	}
 
 	// Set when a clutter setting changes, so the next update turns the game's clutter entries on or off again

@@ -23,7 +23,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 ## 🔥 Features:
 
   * A setting for each of the game's weather particle effects, including the Mistlands, the Ashlands and the Deep North.
-  * A setting for each layer of clouds: the main, high and rain layers, the distant clouds on the horizon, and the low clouds over the ocean and toward the edge of the world.
+  * A setting for each kind of cloud: the layer overhead, the wall of distant clouds, the puffs on the horizon, and the low clouds over the ocean and toward the edge of the world.
   * A setting for each kind of ground clutter: grass in every biome, flowers, ferns, shrubs, reeds, water lilies, pebbles and more.
   * Everything is on by default. Effects you turn off are not drawn at all, so there is no extra cost to performance.
   * Changes show straight away in game, with no restart.
@@ -42,20 +42,18 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 |---|---|
 | **Fog Clouds** | Fog clouds around you. Meadows, Black Forest, Plains, Ocean, Ashlands. Also Jotun invasions, and the Eikthyr, Elder, Yagluth and Fader fights. |
 | **Cloud Puffs** | Cloud puffs in fog and mist. Meadows, Black Forest, Plains, Ocean, Ashlands. Also Jotun invasions, and the Eikthyr, Elder, Yagluth and Fader fights. |
-| **Cloud Puffs (2)** | A second layer of cloud puffs in mist. Meadows, Black Forest, Plains, Ocean, Ashlands. Also the Fader fight. |
-| **Darklands Fog** | Fog in the Darklands. |
+| **Cloud Puffs (2)** | A second layer of cloud puffs in misty weather. Meadows, Black Forest, Plains, Ocean. |
 | **Low Fog** | Low fog over the ground while it snows. Mountain, Deep North. Also Jotun invasions. |
-| **Ground Fog** | Fog rolling over the ground. Meadows, Black Forest, Swamp, Mountain, Plains, Ocean, Mistlands, Ashlands, Deep North. Also the Darklands, Jotun invasions, and the Eikthyr, Elder, Bonemass and Yagluth fights. |
+| **Ground Fog** | Fog rolling over the ground in snow, and in rain in the Mistlands and mist in the Ashlands. Mountain, Deep North, Mistlands, Ashlands. Also Jotun invasions. |
 
 ### Snow
 
 | Setting | What it turns off |
 |---|---|
 | **Falling Snow** | Falling snow. Mountain, Deep North. Also the Darklands, Morkhalla, Jotun invasions, and the snow showing the way to a world event. The snow in snow storms is the Snow Storm setting. |
-| **Blowing Snow** | Blowing snow in the Moder fight, and in Hildir's cave. |
+| **Blowing Snow** | Blowing snow in the Moder fight. |
 | **Distant Snow** | Snow in the distance in the Moder fight. |
 | **Snow Storm** | The snow in snow storms. Mountain, Deep North. Other snow is the Falling Snow setting. |
-| **Moving Snow** | Snow blowing past. Mountain, Deep North. Also Jotun invasions, and the snow blowing toward a world event. |
 
 ### Rain
 
@@ -65,7 +63,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 | **Rain Splashes (2)** | Rain splashes on the ground. Meadows, Black Forest, Swamp, Plains, Ocean, Mistlands. Also the Bonemass fight. |
 | **Heavy Rain** | Heavy rain. Meadows, Black Forest, Ocean, Mistlands. Also the Bonemass fight. |
 | **Light Rain** | Light rain. Meadows, Swamp, Plains, Ocean. |
-| **Distant Rain** | Rain in the distance in heavy rain. Meadows, Black Forest, Ocean, Mistlands. Also the Bonemass fight. |
+| **Distant Rain** | Rain in the distance in heavy rain and thunderstorms. Meadows, Black Forest, Ocean. |
 
 ### Mist
 
@@ -73,10 +71,7 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 |---|---|
 | **Mistlands Mist** | The mist all around you. Mistlands. |
 | **Mist** | Mist. Ashlands, and snow storms in the Mountain and the Deep North. Also mountain caves, Hildir's cave and crypts, and the Fader fight. |
-| **Mist (2)** | A second layer of mist. Ashlands. Also the Fader fight. |
 | **Wet Mist** | Fast moving mist in rain and thunderstorms. Meadows, Black Forest, Ocean. Also the Eikthyr and Yagluth fights. |
-| **Thick Mist** | Thick mist. Mistlands. Also Jotun invasions. |
-| **Drifting Mist** | Drifting mist. Mistlands. Also Jotun invasions. |
 | **Swamp Mist** | Patches of mist drifting low over the ground. Swamp. |
 
 ### Dust
@@ -104,22 +99,22 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
 |---|---|
 | **Infected Mine** | The particles in the Mistlands' infected mines. |
 | **Glowing Balls** | Glowing balls in the Yagluth fight. |
-| **Ashland Embers** | Embers. Ashlands. Also mountain caves, Hildir's cave and crypts, and the Yagluth and Fader fights. |
+| **Ashland Embers** | Embers. Ashlands. Also the Yagluth and Fader fights. |
 | **Whirlwind** | The whirlwind in the Moder fight. |
 | **Blowing Smoke** | Blowing smoke in storms. Mountain, Deep North, Ashlands. |
 | **Heat Shimmer** | Heat shimmer. Ashlands. Also the Fader fight. |
 | **Sparkles** | Sparkles in the Deep North boss room. |
 | **Wind Specks** | Small specks blowing in the wind. |
 | **Wind Lines** | Lines showing the wind. |
+| **Green Sky** | The green glow in the sky in the Fader fight. |
 
 ### Clouds
 
 | Setting | What it turns off |
 |---|---|
-| **Main Clouds** | The main layer of clouds overhead, which darkens in rain and storms. |
-| **High Clouds** | The higher layer of clouds above the main one, top and underside. |
-| **Rain Clouds** | The layer of rain clouds, top and underside. |
+| **Main Clouds** | The layer of clouds overhead, which darkens in rain and storms. |
 | **Distant Clouds** | The wall of clouds around the horizon. |
+| **Horizon Clouds** | Puffs of cloud the game keeps placing in the distance, over mountains, land and sea. |
 | **Edge Clouds** | Low clouds the game places out at sea toward the edge of the world. |
 | **Ocean Clouds** | Low clouds the game places drifting over the ocean. |
 

@@ -17,7 +17,10 @@ internal class SpawnedEffects : MonoBehaviour
 	private ConfigEntry<bool> m_setting;
 	private ParticleSystem[] m_systems;
 
-	// Set while this copy's particles are stopped by its setting, so only what was stopped here is played again
+	// Whether each particle system was emitting before its setting turned it off, so only those emit again
+	private bool[] m_emitting;
+
+	// Set while this copy's particles are turned off by its setting
 	private bool m_stopped;
 
 	// Adds the component to the effect prefabs once the game has registered them
@@ -65,6 +68,16 @@ internal class SpawnedEffects : MonoBehaviour
 		Apply();
 	}
 
+	// Child particle systems start playing on awake after this component's OnEnable, and a prewarmed one starts already
+	// full, so what shows is cleared again once the whole copy has started
+	private void Start()
+	{
+		if (m_stopped)
+		{
+			ClearAll();
+		}
+	}
+
 	private void OnDisable()
 	{
 		s_live.Remove(this);
@@ -79,6 +92,11 @@ internal class SpawnedEffects : MonoBehaviour
 		if (m_systems == null)
 		{
 			m_systems = GetComponentsInChildren<ParticleSystem>(includeInactive: true);
+			m_emitting = new bool[m_systems.Length];
+			for (int i = 0; i < m_systems.Length; i++)
+			{
+				m_emitting[i] = m_systems[i].emission.enabled;
+			}
 		}
 		bool stop = !m_setting.Value;
 		if (stop == m_stopped)
@@ -86,19 +104,35 @@ internal class SpawnedEffects : MonoBehaviour
 			return;
 		}
 		m_stopped = stop;
-		foreach (ParticleSystem system in m_systems)
+		// Emission is switched rather than the system stopped, so playing on awake or being played again by the game
+		// does not bring the particles back while the setting is off
+		for (int i = 0; i < m_systems.Length; i++)
 		{
+			ParticleSystem system = m_systems[i];
 			if (system == null)
 			{
 				continue;
 			}
+			ParticleSystem.EmissionModule emission = system.emission;
+			emission.enabled = !stop && m_emitting[i];
 			if (stop)
 			{
-				system.Stop(withChildren: false, ParticleSystemStopBehavior.StopEmittingAndClear);
+				system.Clear(withChildren: false);
 			}
-			else
+			else if (!system.isPlaying)
 			{
 				system.Play(withChildren: false);
+			}
+		}
+	}
+
+	private void ClearAll()
+	{
+		foreach (ParticleSystem system in m_systems)
+		{
+			if (system != null)
+			{
+				system.Clear(withChildren: false);
 			}
 		}
 	}
